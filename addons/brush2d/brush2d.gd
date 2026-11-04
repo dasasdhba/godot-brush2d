@@ -594,7 +594,7 @@ class Brush2DBlockDraw:
 			if brush.preview_border:
 				var rect = Rect2(pos, size)
 				rect.position -= brush.border_width * Vector2.ONE
-				rect.size += brush.border_width * Vector2.ONE
+				rect.size += 2.0 * brush.border_width * Vector2.ONE
 				draw_rect(rect, brush.border_color, false, brush.border_width)
 			return
 
