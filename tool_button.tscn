@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://odlwpobfx1a2"]
 
-[ext_resource type="Script" uid="uid://bfclrggfrtt2w" path="res://addons/brush2d/tool_button.gd" id="1_auovr"]
-[ext_resource type="Texture2D" uid="uid://cg22ro8lj20jd" path="res://addons/brush2d/icon.png" id="1_suv8y"]
-[ext_resource type="Texture2D" uid="uid://dx5mgua6hj0pg" path="res://addons/brush2d/Paint.svg" id="2_0wrp8"]
-[ext_resource type="Texture2D" uid="uid://brppplvsdij5y" path="res://addons/brush2d/Rectangle.svg" id="3_fxgpm"]
-[ext_resource type="Texture2D" uid="uid://ctmrxojgpa767" path="res://addons/brush2d/Line.svg" id="4_8pfl8"]
+[ext_resource type="Script" uid="uid://y4sbe61vr3ox" path="res://addons/brush2d/tool_button.gd" id="1_auovr"]
+[ext_resource type="Texture2D" uid="uid://c6lpcequqh1r7" path="res://addons/brush2d/icon.png" id="1_suv8y"]
+[ext_resource type="Texture2D" uid="uid://sen4vu6e7lfd" path="res://addons/brush2d/Paint.svg" id="2_0wrp8"]
+[ext_resource type="Texture2D" uid="uid://dmdsbxugswm7s" path="res://addons/brush2d/Rectangle.svg" id="3_fxgpm"]
+[ext_resource type="Texture2D" uid="uid://1rb5diuqdegd" path="res://addons/brush2d/Line.svg" id="4_8pfl8"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_v1uua"]
 device = -1

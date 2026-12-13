@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0vwkrgvejmd8"]
 
-[ext_resource type="Script" uid="uid://t8k1iilbkyl5" path="res://addons/brush2d/param_dock.gd" id="1_tvl6v"]
+[ext_resource type="Script" uid="uid://drtb8f5n5iscc" path="res://addons/brush2d/param_dock.gd" id="1_tvl6v"]
 
 [node name="ParamDock" type="VBoxContainer" unique_id=634652624]
 offset_right = 320.0
@@ -34,8 +34,8 @@ step = 0.1
 value = 100.0
 allow_greater = true
 allow_lesser = true
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=2049017757]
 custom_minimum_size = Vector2(24, 0)
@@ -55,8 +55,8 @@ step = 0.1
 value = 100.0
 allow_greater = true
 allow_lesser = true
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=609850102]
 layout_mode = 2
@@ -75,8 +75,8 @@ step = 0.1
 value = 100.0
 allow_greater = true
 allow_lesser = true
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=479071256]
 custom_minimum_size = Vector2(24, 0)
@@ -96,8 +96,8 @@ step = 0.1
 value = 100.0
 allow_greater = true
 allow_lesser = true
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Label2" type="Label" parent="." unique_id=1312210368]
 layout_mode = 2
@@ -123,8 +123,8 @@ step = 0.1
 value = 100.0
 allow_greater = true
 allow_lesser = true
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Control" type="Control" parent="PanelContainer2/HBoxContainer" unique_id=1100403255]
 custom_minimum_size = Vector2(24, 0)
@@ -144,5 +144,5 @@ step = 0.1
 value = 100.0
 allow_greater = true
 allow_lesser = true
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
