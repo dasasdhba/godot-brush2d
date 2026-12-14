@@ -13,8 +13,14 @@ class_name Brush2D
 const PAINT_BUTTON = MOUSE_BUTTON_LEFT
 const ERASE_BUTTON = MOUSE_BUTTON_RIGHT
 
+# we avoid static cast for editor stuff,
+# as it may cause issue when export
+
 # should be set by plugin
-var undo :EditorUndoRedoManager
+var undo # EditorUndoRedoManager
+
+static func get_editor_interface():
+	return Engine.get_singleton("EditorInterface")
 
 ## add & remove node
 
@@ -23,7 +29,7 @@ static func node_reset_owner(node :Node) -> void:
 		node.owner = node.get_node(node.get_meta("_brush2d_owner"))
 		node.remove_meta("_brush2d_owner")
 	else:
-		node.owner = EditorInterface.get_edited_scene_root()
+		node.owner = get_editor_interface().get_edited_scene_root()
 	for c in node.get_children():
 		node_reset_owner_rec(c)
 
@@ -329,7 +335,7 @@ var copy_pressed := false
 var cut_pressed := false
 
 func do_copy_or_cut(cut):
-	var sel = EditorInterface.get_selection().get_selected_nodes()
+	var sel = get_editor_interface().get_selection().get_selected_nodes()
 	var sel_children := []
 	for c in get_children():
 		if sel.has(c):
@@ -370,7 +376,7 @@ func clear_sel_scene() -> void:
 	last_sel_path = ""
 
 func get_sel_path() -> String:
-	var path := EditorInterface.get_selected_paths();
+	var path = get_editor_interface().get_selected_paths();
 	for p in path:
 		if p.ends_with(".tscn") or p.ends_with(".scn") or p.ends_with(".res"):
 			return p
@@ -385,7 +391,7 @@ func get_sel_scene() -> CanvasItem:
 	if pstr == last_sel_path:
 		return last_sel_scene
 
-	if pstr == EditorInterface.get_edited_scene_root().scene_file_path:
+	if pstr == get_editor_interface().get_edited_scene_root().scene_file_path:
 		clear_sel_scene()
 		return null
 
@@ -594,7 +600,7 @@ class Brush2DBlockDraw:
 			if brush.preview_border:
 				var rect = Rect2(pos, size)
 				rect.position -= brush.border_width * Vector2.ONE
-				rect.size += 2.0 * brush.border_width * Vector2.ONE
+				rect.size += brush.border_width * Vector2.ONE
 				draw_rect(rect, brush.border_color, false, brush.border_width)
 			return
 
@@ -609,6 +615,9 @@ const PREVIEW_NODE = "_Brush2DPreviewNode"
 const PREVIEW_BLOCK = "_Brush2DBlockDraw"
 
 func _enter_tree() -> void:
+	if !Engine.is_editor_hint():
+		return
+
 	if !has_node(PREVIEW_BLOCK):
 		var n = Brush2DBlockDraw.new()
 		n.name = PREVIEW_BLOCK
